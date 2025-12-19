@@ -9,6 +9,7 @@ public class TextAnalyzer {
     private String content;
     private int lineCount;
     private int charCount;
+    private int wordCount;
 
     public TextAnalyzer(String filePath) throws IOException {
         Path path = Paths.get(filePath);
@@ -22,6 +23,14 @@ public class TextAnalyzer {
     private void analyze() {
         lineCount = content.split("\r?\n").length;
         charCount = content.length();
+
+        String trimmedContent = content.trim();
+        if (trimmedContent.isEmpty()) {
+            wordCount = 0;
+        } else {
+            String[] words = trimmedContent.split("\\s+");
+            wordCount = words.length;
+        }
     }
 
     public int getLineCount() {
@@ -29,5 +38,9 @@ public class TextAnalyzer {
     }
     public int getCharCount() {
         return charCount;
+    }
+
+    public int getWordCount() {
+        return wordCount;
     }
 }
