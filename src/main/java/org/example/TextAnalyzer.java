@@ -43,4 +43,13 @@ public class TextAnalyzer {
     public int getWordCount() {
         return wordCount;
     }
+    public String getStatistics() {
+        return String.format(
+                "Статистика файла:\n" +
+                        "Количество строк: %d\n" +
+                        "Количество слов: %d\n" +
+                        "Количество символов: %d",
+                lineCount, wordCount, charCount
+        );
+    }
 }
